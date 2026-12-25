@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="560" viewBox="0 0 960 560" role="img" aria-labelledby="title desc">
+  <title id="title">What the pistis kernel believes</title>
+  <desc id="desc">Six groups of rules: beta and eta for functions, iota for generated eliminators, identity elimination by J, the universe hierarchy, strict positivity, and transparent non-recursive definitions.</desc>
+
+  <rect x="0" y="0" width="960" height="560" rx="18" fill="#fbfcfe" stroke="#e2e8f0"/>
+
+  <text x="32" y="44" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="22" font-weight="700" fill="#0f172a">pistis — what the kernel believes</text>
+  <text x="32" y="68" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" fill="#475569">Six rule groups decide what counts as equal and what counts as a valid proof.  Everything else in pistis is syntax or reporting.</text>
+
+  <!-- card 1: functions -->
+  <g>
+    <rect x="30" y="92" width="288" height="200" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+    <path d="M30 102 a10 10 0 0 1 10 -10 h268 a10 10 0 0 1 10 10 v18 h-288 z" fill="#4338ca"/>
+    <text x="42" y="110" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" font-weight="700" letter-spacing="0.8" fill="#ffffff">1 · FUNCTIONS: BETA AND ETA</text>
+    <g font-family="Consolas, Courier New, monospace" font-size="10" fill="#0f172a">
+      <text x="42" y="138">(fun x =&gt; b) a  ≡  b[a/x]</text>
+      <text x="270" y="138" fill="#4338ca">β</text>
+      <text x="42" y="161">f : (x : A) -&gt; B</text>
+      <text x="42" y="176">  f ≡ fun x =&gt; f x</text>
+      <text x="270" y="176" fill="#4338ca">η</text>
+      <text x="42" y="199" fill="#64748b">conversion opens both closures</text>
+      <text x="42" y="213.5" fill="#64748b">with the same fresh variable</text>
+      <text x="42" y="237" fill="#334155">Dependent functions: codomain may mention x</text>
+      <text x="42" y="259" fill="#4338ca">→ beta and eta hold definitionally</text>
+    </g>
+  </g>
+
+  <!-- card 2: data types -->
+  <g>
+    <rect x="336" y="92" width="288" height="200" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+    <path d="M336 102 a10 10 0 0 1 10 -10 h268 a10 10 0 0 1 10 10 v18 h-288 z" fill="#0f766e"/>
+    <text x="348" y="110" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" font-weight="700" letter-spacing="0.8" fill="#ffffff">2 · DATA TYPES: IOTA</text>
+    <g font-family="Consolas, Courier New, monospace" font-size="10" fill="#0f172a">
+      <text x="348" y="138">data Nat : Type 0 where</text>
+      <text x="348" y="152.5">  | zero : Nat</text>
+      <text x="348" y="167">  | suc  : Nat -&gt; Nat</text>
+      <text x="348" y="188">nat_elim P z s zero ≡ z</text>
+      <text x="348" y="202.5">nat_elim P z s (suc n)</text>
+      <text x="360" y="217">≡ s n (nat_elim P z s n)</text>
+      <text x="348" y="242" fill="#64748b">one method per constructor</text>
+      <text x="348" y="256.5" fill="#64748b">recursive arguments get an IH</text>
+      <text x="348" y="278" fill="#0f766e">→ generated from the declaration</text>
+    </g>
+  </g>
+
+  <!-- card 3: identity -->
+  <g>
+    <rect x="642" y="92" width="288" height="200" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+    <path d="M642 102 a10 10 0 0 1 10 -10 h268 a10 10 0 0 1 10 10 v18 h-288 z" fill="#6d28d9"/>
+    <text x="654" y="110" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" font-weight="700" letter-spacing="0.8" fill="#ffffff">3 · IDENTITY: EQ AND J</text>
+    <g font-family="Consolas, Courier New, monospace" font-size="10" fill="#0f172a">
+      <text x="654" y="138">refl A a : Eq A a a</text>
+      <text x="654" y="159">J A P b a a (refl A a) ≡ b a</text>
+      <text x="654" y="181" fill="#64748b">P : (x y : A) -&gt; Eq A x y -&gt; Type 0</text>
+      <text x="654" y="195.5" fill="#64748b">b : (x : A) -&gt; P x x (refl A x)</text>
+      <text x="654" y="217" fill="#64748b">J reduces only when the proof</text>
+      <text x="654" y="231.5" fill="#64748b">is convertible to refl at the</text>
+      <text x="654" y="246" fill="#64748b">same type and endpoints</text>
+      <text x="654" y="270" fill="#6d28d9">→ J computes on refl, stuck otherwise</text>
+    </g>
+  </g>
+
+  <!-- card 4: universes -->
+  <g>
+    <rect x="30" y="306" width="288" height="200" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+    <path d="M30 316 a10 10 0 0 1 10 -10 h268 a10 10 0 0 1 10 10 v18 h-288 z" fill="#b45309"/>
+    <text x="42" y="324" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" font-weight="700" letter-spacing="0.8" fill="#ffffff">4 · UNIVERSES</text>
+    <g font-family="Consolas, Courier New, monospace" font-size="10" fill="#0f172a">
+      <text x="42" y="352">Type 0 : Type 1 : Type 2 : ...</text>
+      <text x="42" y="371">Nat        : Type 0</text>
+      <text x="42" y="385.5">Eq A x y   : Type 0      if A : Type 0</text>
+      <text x="42" y="400">refl A a   : Eq A a a</text>
+      <text x="42" y="421">(A : Type 0) -&gt; A  : Type 1</text>
+      <text x="42" y="442" fill="#64748b">every data type lives in Type 0</text>
+      <text x="42" y="456.5" fill="#64748b">motive of J lands in Type 0</text>
+      <text x="42" y="471" fill="#64748b">no universe polymorphism</text>
+      <text x="42" y="493" fill="#b45309">→ predicative, one hierarchy</text>
+    </g>
+  </g>
+
+  <!-- card 5: positivity -->
+  <g>
+    <rect x="336" y="306" width="288" height="200" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+    <path d="M336 316 a10 10 0 0 1 10 -10 h268 a10 10 0 0 1 10 10 v18 h-288 z" fill="#be123c"/>
+    <text x="348" y="324" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" font-weight="700" letter-spacing="0.8" fill="#ffffff">5 · STRICT POSITIVITY</text>
+    <g font-family="Consolas, Courier New, monospace" font-size="10" fill="#0f172a">
+      <text x="348" y="352">argument types: must live in Type 0</text>
+      <text x="348" y="367">recursive args:  D params exactly</text>
+      <text x="348" y="389">data Bad : Type 0 where</text>
+      <text x="348" y="403.5">  | mk : (Bad -&gt; Bad) -&gt; Bad</text>
+      <text x="348" y="418">  rejected: negative occurrence</text>
+      <text x="348" y="440" fill="#64748b">nested: List Bad, Box Bad rejected</text>
+      <text x="348" y="454.5" fill="#64748b">large: (A : Type 0) -&gt; U rejected</text>
+      <text x="348" y="469" fill="#64748b">the type of A lives in Type 1</text>
+      <text x="348" y="491" fill="#be123c">→ no Bad : Bad, no impredicativity</text>
+    </g>
+  </g>
+
+  <!-- card 6: definitions -->
+  <g>
+    <rect x="642" y="306" width="288" height="200" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+    <path d="M642 316 a10 10 0 0 1 10 -10 h268 a10 10 0 0 1 10 10 v18 h-288 z" fill="#0f447a"/>
+    <text x="654" y="324" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" font-weight="700" letter-spacing="0.8" fill="#ffffff">6 · DEFINITIONS AND SCOPE</text>
+    <g font-family="Consolas, Courier New, monospace" font-size="10" fill="#0f172a">
+      <text x="654" y="352">def plus : Nat -&gt; Nat -&gt; Nat :=</text>
+      <text x="654" y="366.5">  fun n m =&gt; nat_elim ...</text>
+      <text x="654" y="388">transparent: unfold in conversion</text>
+      <text x="654" y="402.5">non-recursive: 'loop' is unknown</text>
+      <text x="654" y="424" fill="#64748b">scope is lexical, innermost wins</text>
+      <text x="654" y="438.5" fill="#64748b">names are shadowed intentionally</text>
+      <text x="654" y="453" fill="#64748b">a rejected declaration rolls back</text>
+      <text x="654" y="467.5" fill="#64748b">every name it tried to introduce</text>
+      <text x="654" y="491" fill="#0f447a">→ lazy unfolding, no recursion</text>
+    </g>
+  </g>
+
+  <text x="480" y="536" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" fill="#64748b">pistis check verifies every rule above; pistis demo exercises each one on a self-checking claim.</text>
+</svg>

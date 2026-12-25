@@ -1,0 +1,41 @@
+name: tests
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+        python-version: ["3.10", "3.11", "3.12", "3.13"]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Run the suite
+        run: python run_tests.py
+
+      - name: The demo's seven claims
+        run: python -m pistis demo
+
+      - name: End-to-end smoke test with real subprocesses
+        run: python tools/smoke.py
+
+      - name: Proofs compute and agree with hand checks
+        run: >
+          python -c "import subprocess, sys; run=lambda *a: subprocess.run([sys.executable, '-m', 'pistis', *a], capture_output=True, text=True, check=True).stdout; nat=run('eval', 'examples/nat.pst', '--term', 'plus (suc (suc zero)) (suc (suc zero))'); assert 'normal form suc (suc (suc (suc zero)))' in nat, nat; proof=run('eval', 'examples/nat.pst', '--term', 'plus_comm (suc zero) (suc zero)'); assert 'normal form refl Nat (suc (suc zero))' in proof, proof; sym=run('eval', 'examples/nat.pst', 'eq_sym'); assert 'normal form fun A x y p => J A (fun a b _ => Eq A b a) (fun a => refl A a) x y p' in sym, sym; print('normalization ok')"
+
+      - name: Install it and run the console script
+        run: |
+          python -m pip install .
+          pistis version
+          pistis check examples/nat.pst
+          pistis eval examples/nat.pst --term "plus (suc (suc zero)) (suc (suc zero))"
+          pistis demo

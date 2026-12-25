@@ -1,0 +1,28 @@
+-- Propositions as types: the empty type, products, and negation.
+
+data Void : Type 0 where
+
+-- The eliminator of a data type with no constructors has no cases.
+def absurd : (A : Type 0) -> Void -> A :=
+  fun A v => void_elim (fun _ => A) v
+
+data Prod (A : Type 0) (B : Type 0) : Type 0 where
+  | pair : (a : A) -> (b : B) -> Prod A B
+
+def fst : (A : Type 0) -> (B : Type 0) -> Prod A B -> A :=
+  fun A B p => prod_elim A B (fun _ => A) (fun a b => a) p
+
+def snd : (A : Type 0) -> (B : Type 0) -> Prod A B -> B :=
+  fun A B p => prod_elim A B (fun _ => B) (fun a b => b) p
+
+def pair_fst_snd : (A : Type 0) -> (B : Type 0) -> (p : Prod A B) ->
+    Eq (Prod A B) (pair A B (fst A B p) (snd A B p)) p :=
+  fun A B p => prod_elim A B
+    (fun q => Eq (Prod A B) (pair A B (fst A B q) (snd A B q)) q)
+    (fun a b => refl (Prod A B) (pair A B a b)) p
+
+def contrapositive : (A : Type 0) -> (B : Type 0) -> (A -> B) -> (B -> Void) -> A -> Void :=
+  fun A B f g a => g (f a)
+
+def not : (A : Type 0) -> Type 0 :=
+  fun A => A -> Void

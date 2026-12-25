@@ -1,0 +1,4 @@
+data Nat : Type 0 where
+  | zero : Nat
+
+def bad : := zero

@@ -1,0 +1,7 @@
+-- zero and suc zero are not the same, so refl cannot prove it.
+
+data Nat : Type 0 where
+  | zero : Nat
+  | suc : (n : Nat) -> Nat
+
+def bad : Eq Nat zero (suc zero) := refl Nat zero

@@ -1,0 +1,42 @@
+-- Natural numbers: addition is commutative and associative.
+
+data Nat : Type 0 where
+  | zero : Nat
+  | suc : (n : Nat) -> Nat
+
+def plus : Nat -> Nat -> Nat :=
+  fun n m => nat_elim (fun _ => Nat) m (fun k ih => suc ih) n
+
+-- The three ways to move an equality around: symmetry, transitivity, and
+-- congruence of suc.  Each is a direct application of J.
+
+def eq_sym : (A : Type 0) -> (x : A) -> (y : A) -> Eq A x y -> Eq A y x :=
+  fun A x y p => J A (fun a b _ => Eq A b a) (fun a => refl A a) x y p
+
+def eq_trans : (A : Type 0) -> (x : A) -> (y : A) -> (z : A) -> Eq A x y -> Eq A y z -> Eq A x z :=
+  fun A x y z p q => J A (fun a b _ => (c : A) -> Eq A b c -> Eq A a c) (fun a c r => r) x y p z q
+
+def cong_suc : (x : Nat) -> (y : Nat) -> Eq Nat x y -> Eq Nat (suc x) (suc y) :=
+  fun x y p => J Nat (fun a b _ => Eq Nat (suc a) (suc b)) (fun a => refl Nat (suc a)) x y p
+
+-- Two computation rules for plus, then the commutativity proof by induction.
+
+def plus_zero : (n : Nat) -> Eq Nat (plus n zero) n :=
+  fun n => nat_elim (fun k => Eq Nat (plus k zero) k) (refl Nat zero)
+    (fun k ih => cong_suc (plus k zero) k ih) n
+
+def plus_suc : (n : Nat) -> (m : Nat) -> Eq Nat (plus n (suc m)) (suc (plus n m)) :=
+  fun n m => nat_elim (fun k => Eq Nat (plus k (suc m)) (suc (plus k m))) (refl Nat (suc m))
+    (fun k ih => cong_suc (plus k (suc m)) (suc (plus k m)) ih) n
+
+def plus_comm : (n : Nat) -> (m : Nat) -> Eq Nat (plus n m) (plus m n) :=
+  fun n m => nat_elim (fun k => Eq Nat (plus k m) (plus m k))
+    (eq_sym Nat (plus m zero) m (plus_zero m))
+    (fun k ih => eq_trans Nat (suc (plus k m)) (suc (plus m k)) (plus m (suc k))
+      (cong_suc (plus k m) (plus m k) ih)
+      (eq_sym Nat (plus m (suc k)) (suc (plus m k)) (plus_suc m k))) n
+
+def plus_assoc : (a : Nat) -> (b : Nat) -> (c : Nat) -> Eq Nat (plus (plus a b) c) (plus a (plus b c)) :=
+  fun a b c => nat_elim (fun k => Eq Nat (plus (plus k b) c) (plus k (plus b c)))
+    (refl Nat (plus b c))
+    (fun k ih => cong_suc (plus (plus k b) c) (plus k (plus b c)) ih) a

@@ -1,0 +1,160 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="560" viewBox="0 0 960 560" role="img" aria-labelledby="title desc">
+  <title id="title">The pistis pipeline</title>
+  <desc id="desc">Source text is parsed into a surface tree, resolved to de Bruijn core terms, checked by a bidirectional kernel with normalization by evaluation, and reported by the command line.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#64748b"/>
+    </marker>
+    <marker id="arrow2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#4338ca"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="960" height="560" rx="18" fill="#fbfcfe" stroke="#e2e8f0"/>
+
+  <text x="32" y="44" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="22" font-weight="700" fill="#0f172a">pistis — from source text to a checked environment</text>
+  <text x="32" y="68" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" fill="#475569">Parse, resolve, then check every declaration in both directions; conversion is decided by normalization by evaluation, never by substitution.</text>
+
+  <!-- arrows between stages -->
+  <line x1="186" y1="236" x2="212" y2="236" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <line x1="372" y1="236" x2="398" y2="236" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <line x1="558" y1="236" x2="584" y2="236" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <line x1="744" y1="236" x2="770" y2="236" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+
+  <!-- stage 1: parser -->
+  <g>
+    <rect x="30" y="96" width="156" height="284" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+    <path d="M30 106 a10 10 0 0 1 10 -10 h136 a10 10 0 0 1 10 10 v18 h-156 z" fill="#4338ca"/>
+    <text x="42" y="114" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" font-weight="700" letter-spacing="0.8" fill="#ffffff">1 · PARSE</text>
+    <g font-family="Consolas, Courier New, monospace" font-size="9.6" fill="#0f172a">
+      <text x="40" y="140">data Nat : Type 0 where</text>
+      <text x="40" y="154.5">  | zero : Nat</text>
+      <text x="40" y="169">  | suc : (n : Nat) -&gt; Nat</text>
+      <text x="40" y="183.5">def plus :</text>
+      <text x="40" y="198">  Nat -&gt; Nat -&gt; Nat</text>
+      <text x="40" y="212.5">  := fun n m =&gt; ...</text>
+      <text x="40" y="233" fill="#475569">-- comments to EOL</text>
+      <text x="40" y="247.5" fill="#475569">tokens keep line:col</text>
+      <text x="40" y="262" fill="#475569">descent per form</text>
+      <text x="40" y="276.5" fill="#475569">bad token: 4:11</text>
+      <text x="40" y="297" fill="#4338ca">decls: data | def</text>
+      <text x="40" y="311.5" fill="#4338ca">parens only ( )</text>
+      <text x="40" y="338" fill="#0f172a">→ Surface tree</text>
+    </g>
+  </g>
+
+  <!-- stage 2: resolve -->
+  <g>
+    <rect x="216" y="96" width="156" height="284" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+    <path d="M216 106 a10 10 0 0 1 10 -10 h136 a10 10 0 0 1 10 10 v18 h-156 z" fill="#0f447a"/>
+    <text x="228" y="114" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" font-weight="700" letter-spacing="0.8" fill="#ffffff">2 · RESOLVE</text>
+    <g font-family="Consolas, Courier New, monospace" font-size="9.6" fill="#0f172a">
+      <text x="226" y="140">scope: innermost wins</text>
+      <text x="226" y="154.5">  local  -&gt; TVar(i)</text>
+      <text x="226" y="169">  global -&gt; TConst</text>
+      <text x="226" y="190" fill="#475569">(x : Nat) -&gt; Eq Nat x x</text>
+      <text x="226" y="204.5" fill="#475569">  ⇓</text>
+      <text x="226" y="219">TPi(x, Nat,</text>
+      <text x="226" y="233.5">  TEq Nat</text>
+      <text x="226" y="248">    (TVar 0)</text>
+      <text x="226" y="262.5">    (TVar 0))</text>
+      <text x="226" y="287" fill="#475569">names erased once</text>
+      <text x="226" y="301.5" fill="#475569">the kernel sees only</text>
+      <text x="226" y="316" fill="#475569">indices and constants</text>
+      <text x="226" y="339" fill="#0f172a">→ Core term</text>
+    </g>
+  </g>
+
+  <!-- stage 3: kernel -->
+  <g>
+    <rect x="402" y="96" width="156" height="284" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+    <path d="M402 106 a10 10 0 0 1 10 -10 h136 a10 10 0 0 1 10 10 v18 h-156 z" fill="#b45309"/>
+    <text x="414" y="114" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" font-weight="700" letter-spacing="0.8" fill="#ffffff">3 · CHECK</text>
+    <g font-family="Consolas, Courier New, monospace" font-size="9.6" fill="#0f172a">
+      <text x="412" y="140">infer Γ ⊢ e ⇒ T</text>
+      <text x="412" y="154.5">check Γ ⊢ e ⇐ T</text>
+      <text x="412" y="169">  lam ⇐ Pi: push binder</text>
+      <text x="412" y="183.5">  else infer, then</text>
+      <text x="412" y="198">  conv(inferred, T)</text>
+      <text x="412" y="219" fill="#475569">Type l : Type (l+1)</text>
+      <text x="412" y="233.5" fill="#475569">Eq/refl/J checked</text>
+      <text x="412" y="248" fill="#475569">data: positivity,</text>
+      <text x="412" y="262.5" fill="#475569">Type 0 arguments,</text>
+      <text x="412" y="277" fill="#475569">same parameters</text>
+      <text x="412" y="291.5" fill="#475569">eliminator generated</text>
+      <text x="412" y="313" fill="#0f172a">→ env + elims</text>
+    </g>
+  </g>
+
+  <!-- stage 4: nbe -->
+  <g>
+    <rect x="588" y="96" width="156" height="284" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+    <path d="M588 106 a10 10 0 0 1 10 -10 h136 a10 10 0 0 1 10 10 v18 h-156 z" fill="#6d28d9"/>
+    <text x="600" y="114" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" font-weight="700" letter-spacing="0.8" fill="#ffffff">4 · NBE</text>
+    <g font-family="Consolas, Courier New, monospace" font-size="9.6" fill="#0f172a">
+      <text x="598" y="140">eval term -&gt; value</text>
+      <text x="598" y="154.5">  VLam / closure</text>
+      <text x="598" y="169">  VNeutral(h, spine)</text>
+      <text x="598" y="183.5">vapp:</text>
+      <text x="598" y="198">  VLam   β step</text>
+      <text x="598" y="212.5">  ctor   iota step</text>
+      <text x="598" y="227">  J      on VRefl</text>
+      <text x="598" y="241.5" fill="#475569">conv: η for lambdas</text>
+      <text x="598" y="256" fill="#475569">force_whnf unfolds</text>
+      <text x="598" y="270.5" fill="#475569">definitions lazily</text>
+      <text x="598" y="285" fill="#475569">readback -&gt; term</text>
+      <text x="598" y="299.5" fill="#475569">fresh HVar levels</text>
+      <text x="598" y="320" fill="#0f172a">→ normal form</text>
+    </g>
+  </g>
+
+  <!-- stage 5: cli -->
+  <g>
+    <rect x="774" y="96" width="156" height="284" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+    <path d="M774 106 a10 10 0 0 1 10 -10 h136 a10 10 0 0 1 10 10 v18 h-156 z" fill="#be123c"/>
+    <text x="786" y="114" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" font-weight="700" letter-spacing="0.8" fill="#ffffff">5 · REPORT</text>
+    <g font-family="Consolas, Courier New, monospace" font-size="9.6" fill="#0f172a">
+      <text x="784" y="140">pistis check f.pst</text>
+      <text x="784" y="154.5">pistis show  f.pst</text>
+      <text x="784" y="169">pistis eval  f.pst NAME</text>
+      <text x="784" y="183.5">pistis eval  f.pst</text>
+      <text x="784" y="198">  --term "plus 1 1"</text>
+      <text x="784" y="212.5">pistis demo</text>
+      <text x="784" y="227">pistis version</text>
+      <text x="784" y="248" fill="#475569">exit codes:</text>
+      <text x="784" y="262.5" fill="#475569">  0 ok</text>
+      <text x="784" y="277" fill="#475569">  1 rejected (parse/check)</text>
+      <text x="784" y="291.5" fill="#475569">  2 internal error</text>
+      <text x="784" y="306" fill="#475569">  3 usage error</text>
+      <text x="784" y="330" fill="#0f172a">→ stdout / stderr</text>
+    </g>
+  </g>
+
+  <!-- bidirectional strip -->
+  <g>
+    <rect x="30" y="404" width="440" height="124" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+    <path d="M30 414 a10 10 0 0 1 10 -10 h420 a10 10 0 0 1 10 10 v18 h-440 z" fill="#334155"/>
+    <text x="42" y="422" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" font-weight="700" letter-spacing="0.8" fill="#ffffff">TWO DIRECTIONS, ONE RELATION</text>
+    <g font-family="Consolas, Courier New, monospace" font-size="10" fill="#0f172a">
+      <text x="42" y="450">infer  e ⇒ T   constructs the type from the term</text>
+      <text x="42" y="467">check  e ⇐ T   compares against a known type</text>
+      <text x="42" y="484">conv a b       definitional equality, via values</text>
+      <text x="42" y="501" fill="#475569">beta · eta · iota · J-on-refl · transparent defs</text>
+      <text x="42" y="518" fill="#475569">defined once in nbe.py; the kernel only calls it</text>
+    </g>
+  </g>
+
+  <!-- trust strip -->
+  <g>
+    <rect x="486" y="404" width="444" height="124" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+    <path d="M486 414 a10 10 0 0 1 10 -10 h424 a10 10 0 0 1 10 10 v18 h-444 z" fill="#0f766e"/>
+    <text x="498" y="422" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" font-weight="700" letter-spacing="0.8" fill="#ffffff">TRUSTED BASE</text>
+    <g font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" fill="#0f172a">
+      <text x="498" y="450">Everything the checker trusts lives in kernel.py and nbe.py:</text>
+      <text x="498" y="468">bidirectional rules, data declarations, generated eliminators,</text>
+      <text x="498" y="486">conversion and readback.  Parser, printer, reports and the</text>
+      <text x="498" y="504">command line can be replaced without changing what is proved.</text>
+      <text x="498" y="521" fill="#0f766e">no third-party imports · deterministic output · Python 3.10+</text>
+    </g>
+  </g>
+</svg>

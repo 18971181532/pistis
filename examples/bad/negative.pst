@@ -1,0 +1,4 @@
+-- A data type that occurs to the left of an arrow in a constructor argument.
+
+data Bad : Type 0 where
+  | mk : (Bad -> Bad) -> Bad

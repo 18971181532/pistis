@@ -1,0 +1,26 @@
+-- Lists: append is associative (and appending nil on the right does nothing).
+
+data List (A : Type 0) : Type 0 where
+  | nil : List A
+  | cons : (a : A) -> (xs : List A) -> List A
+
+def append : (A : Type 0) -> List A -> List A -> List A :=
+  fun A xs ys => list_elim A (fun _ => List A) ys (fun a x ih => cons A a ih) xs
+
+def cong_cons : (A : Type 0) -> (a : A) -> (xs : List A) -> (ys : List A) ->
+    Eq (List A) xs ys -> Eq (List A) (cons A a xs) (cons A a ys) :=
+  fun A a xs ys p => J (List A) (fun u v _ => Eq (List A) (cons A a u) (cons A a v))
+    (fun u => refl (List A) (cons A a u)) xs ys p
+
+def append_nil : (A : Type 0) -> (xs : List A) -> Eq (List A) (append A xs (nil A)) xs :=
+  fun A xs => list_elim A (fun z => Eq (List A) (append A z (nil A)) z)
+    (refl (List A) (nil A))
+    (fun a ys ih => cong_cons A a (append A ys (nil A)) ys ih) xs
+
+def append_assoc : (A : Type 0) -> (xs : List A) -> (ys : List A) -> (zs : List A) ->
+    Eq (List A) (append A (append A xs ys) zs) (append A xs (append A ys zs)) :=
+  fun A xs ys zs => list_elim A
+    (fun x => Eq (List A) (append A (append A x ys) zs) (append A x (append A ys zs)))
+    (refl (List A) (append A ys zs))
+    (fun a x ih => cong_cons A a (append A (append A x ys) zs) (append A x (append A ys zs)) ih)
+    xs

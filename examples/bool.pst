@@ -1,0 +1,22 @@
+-- Booleans: double negation and commutativity of conjunction, by case analysis.
+
+data Bool : Type 0 where
+  | false : Bool
+  | true : Bool
+
+def not : Bool -> Bool :=
+  fun b => bool_elim (fun _ => Bool) true false b
+
+def not_not : (b : Bool) -> Eq Bool (not (not b)) b :=
+  fun b => bool_elim (fun x => Eq Bool (not (not x)) x) (refl Bool false) (refl Bool true) b
+
+def and : Bool -> Bool -> Bool :=
+  fun a b => bool_elim (fun _ => Bool) false b a
+
+def and_comm : (a : Bool) -> (b : Bool) -> Eq Bool (and a b) (and b a) :=
+  fun a b => bool_elim (fun x => (y : Bool) -> Eq Bool (and x y) (and y x))
+    (fun y => bool_elim (fun z => Eq Bool (and false z) (and z false))
+      (refl Bool false) (refl Bool false) y)
+    (fun y => bool_elim (fun z => Eq Bool (and true z) (and z true))
+      (refl Bool false) (refl Bool true) y)
+    a b
